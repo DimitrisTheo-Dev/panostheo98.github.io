@@ -26,27 +26,25 @@ its `ScholarlyArticle` in the JSON-LD, its section in `index.md`, and its line i
 
 ## Design
 
-The page is built for a reader from a research lab who has a minute. The hero says who he is, lists
-his first-author papers and links his CV and profiles; Selected Publications follows straight
-after it, then News, Selected Research, and service, talks and teaching.
+A plain academic page, built for a reader from a research lab who has a minute. The introduction
+has a small portrait, the name, the role, a two-sentence bio and one line of links. Selected
+Publications follows straight after, each paper with a figure, its venue in bold, title, authors
+and text actions. Then News, Selected Research, and service, talks and teaching.
 
-The canvas is a warm charcoal (`#100f0e`) with softened white text, about 15:1, which is easier to
-read at length than pure black; figures sit on warm paper. The focus ring and motion follow the
-Carbon dark preset of [dtheo/ui](https://ui.dtheo.dev). Newsreader sets names, titles and
-headings, Public Sans the text, and a system mono the labels and dates.
-
-References, from Mobbin: [Waabi](https://mobbin.com/sites/sections/9aaa2fb5-80ec-483f-98b3-e3dcf5217ffb)
-and [Anthropic](https://mobbin.com/sites/sections/d5bb06da-6fc9-42c0-a989-28c0b7321375) for the
-publication rows, [OpenAI](https://mobbin.com/sites/sections/1e4d6891-db02-4b62-8ae8-8addb56aa87e)
-for the label and list columns. Grainient's grainy gradients informed the faint grain in the hero,
-which is a 341-byte SVG in this repo.
+One column, about 54 rem wide, on a warm charcoal canvas (`#100f0e`) with softened white text.
+Newsreader sets the name, titles and headings; Public Sans the text. Color is kept for links and
+the Oral badge. The focus ring and motion follow the Carbon dark preset of
+[dtheo/ui](https://ui.dtheo.dev). Publication rows draw on
+[Waabi](https://mobbin.com/sites/sections/9aaa2fb5-80ec-483f-98b3-e3dcf5217ffb) and
+[Anthropic](https://mobbin.com/sites/sections/d5bb06da-6fc9-42c0-a989-28c0b7321375) on Mobbin, and on
+researcher sites such as [Jon Barron's](https://jonbarron.info/).
 
 ## For agents and search
 
 - `llms.txt` describes the site and says when an agent should use it.
 - `index.md` is the home page as Markdown, linked from the page head.
 - `about/`, `contact/` and `privacy/` are short pages listed in the sitemap and the footer.
-- `404.html` points to the home page, the sitemap and `llms.txt`.
+- `404.html` points to the home page, the papers, the contact page and the sitemap.
 - `.nojekyll` makes GitHub Pages serve the files as they are, so `index.md` is not rendered over
   `index.html`.
 - The JSON-LD nests the Person in the ProfilePage and adds the update date and a contact point.

@@ -69,11 +69,11 @@ test('GitHub Pages serves the files as they are', () => {
   expect(readFileSync('.nojekyll', 'utf8')).toBe('');
 });
 
-test('the 404 page points lost readers and agents to the sitemap and llms.txt', async ({ page }) => {
+test('the 404 page points lost readers home, to the papers, contact and the sitemap', async ({ page }) => {
   // GitHub Pages serves 404.html with a 404 status for any missing path; the local server cannot.
   await page.goto('/404.html');
   await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex');
-  for (const href of ['/', '/sitemap.xml', '/llms.txt', '/index.md'])
+  for (const href of ['/', '/#publications', '/contact/', '/sitemap.xml'])
     await expect(page.locator(`main a[href="${href}"]`)).toHaveCount(1);
   expect(readFileSync('404.html', 'utf8')).not.toContain('href="../');
 });

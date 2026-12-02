@@ -129,6 +129,7 @@
       } catch {
         // Clipboard access can be refused; select the entry so it can be copied by hand.
         getSelection().selectAllChildren(source);
+        label.textContent = 'Selected';
         status.textContent = 'Copy was blocked. The BibTeX entry is selected.';
         return;
       }

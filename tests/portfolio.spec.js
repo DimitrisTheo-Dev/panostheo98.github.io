@@ -25,7 +25,6 @@ const directionPapers = {
   'Multi-Marginal Diffusion Models for Time-Series Imputation and Biological Sequencing': ['3msbm', 'NeurIPS 2025 · Momentum Multi-Marginal Schrödinger Bridge Matching'],
   'Stochastic Optimal Control on General Graph Topologies': ['gsbog', 'ICML 2026 · Generalized Schrödinger Bridge on Graphs'],
 };
-const directionIndex = Object.keys(directionPapers);
 const papers = {
   gsbog: 'Generalized Schrödinger Bridge on Graphs',
   '3msbm': 'Momentum Multi-Marginal Schrödinger Bridge Matching',
@@ -34,10 +33,6 @@ const papers = {
 };
 const paperLink = (href, action, id) => ({ href, text: `${action} for ${papers[id]}`, label: null });
 const addedLinks = [
-  { href: '#paper-gsbog', text: 'ICML 2026', label: null },
-  { href: '#paper-3msbm', text: 'NeurIPS 2025', label: null },
-  { href: '#paper-fsbm', text: 'ICLR 2025 Oral, top 1.8%', label: null },
-  { href: '#paper-gtsono', text: 'ICLR 2024', label: null },
   { href: 'https://github.com/panostheo98', text: 'GitHub', label: 'GitHub' },
   paperLink('https://arxiv.org/pdf/2602.04675', 'PDF', 'gsbog'),
   paperLink('https://openreview.net/forum?id=b7BjkrfNjw', 'OpenReview', 'gsbog'),
@@ -51,15 +46,13 @@ const addedLinks = [
   { href: 'about/', text: 'About', label: null },
   { href: 'contact/', text: 'Contact', label: null },
   { href: 'privacy/', text: 'Privacy', label: null },
-  { href: 'llms.txt', text: 'llms.txt', label: null },
 ];
 const expectedLinks = original.links
   .filter(link => !removedHeaderLinks.has(`${link.href}|${link.text}`))
   .map(link => {
     if (!(link.text in directionPapers)) return { ...link, href: currentFilename(link.href) };
     const [id, paper] = directionPapers[link.text];
-    const number = String(directionIndex.indexOf(link.text) + 1).padStart(2, '0');
-    return { href: `#paper-${id}`, text: `${number} ${link.text} ${paper}`, label: null };
+    return { href: `#paper-${id}`, text: `${link.text} ${paper}`, label: null };
   })
   .concat(prestoNewsLink, addedLinks);
 const normalize = text => text.replace(/\s+/g, ' ').trim();
@@ -239,21 +232,14 @@ test('all original section destinations exist and the CV remains downloadable', 
   expect((await response.body()).subarray(0, 4).toString()).toBe('%PDF');
 });
 
-test('focus dots keep consistent columns when topics wrap', async ({ page }) => {
-  for (const width of [320, 390, 768, 1024, 1440]) {
-    await page.setViewportSize({ width, height: 900 });
-    await page.goto('/');
-    await page.evaluate(() => document.fonts.ready);
-    const boxes = await page.locator('.focus-list li').evaluateAll(items => items.map(item => {
-      const { x, y, width } = item.getBoundingClientRect();
-      return { x, y, width };
-    }));
-    const firstRow = boxes.filter(box => Math.abs(box.y - boxes[0].y) < 1);
-    for (const [index, box] of boxes.entries()) {
-      expect(Math.abs(box.x - firstRow[index % firstRow.length].x)).toBeLessThan(1);
-      expect(Math.abs(box.width - firstRow[index % firstRow.length].width)).toBeLessThan(1);
-    }
-  }
+test('focus topics read as one list after their label', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.locator('.focus-label')).toHaveText('Current focus');
+  await expect(page.locator('.focus-list li')).toHaveText(['Stochastic optimal control', 'LLM alignment',
+    'Schrödinger bridges', 'Generative modeling', 'Optimal transport', 'Nonlinear diffusion models']);
+  // The commas are drawn by CSS between items, so assistive tech hears a plain list.
+  const comma = await page.locator('.focus-list li').first().evaluate(li => getComputedStyle(li, '::after').content);
+  expect(comma).toBe('","');
 });
 
 test('oral explanation supports hover, keyboard, touch and dismissal', async ({ page, isMobile, browserName }) => {

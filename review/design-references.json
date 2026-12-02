@@ -46,18 +46,13 @@
   ],
   "other": [
     {
-      "name": "Grainient freebies",
-      "url": "https://grainient.supply/freebies",
-      "informed": "grain scale in the hero; no Grainient asset is used, the grain is an SVG in this repo"
-    },
-    {
       "name": "Researcher sites",
       "urls": [
         "https://yang-song.net/",
         "https://ghliu.github.io/",
         "https://jonbarron.info/"
       ],
-      "informed": "venue and tier tags, Abstract/PDF/Code/BibTeX per paper, a figure beside each title"
+      "informed": "a plain academic page: small portrait, short bio, one line of links, a figure beside each paper"
     }
   ]
 }

@@ -4,9 +4,9 @@ PhD Student in Machine Learning · Georgia Tech · ACDS Lab
 
 I am a Machine Learning PhD student in the [Autonomous Control and Decision Systems (ACDS) Lab](https://sites.gatech.edu/acds/) at Georgia Tech, advised by [Prof. Evangelos Theodorou](https://ae.gatech.edu/directory/person/evangelos-theodorou).
 
-In summer 2026, I was a Machine Learning Research Associate at Morgan Stanley ML Research in New York, mentored by [Wei Deng](https://scholar.google.com/citations?user=IYiyxssAAAAJ&hl=en).
+I focus on incorporating optimality and domain-specific structures into diffusion models, aiming to deepen theoretical insights and create scalable algorithms. My research lies at the intersection of dynamic optimal transport and stochastic optimal control, contributing mainly in the field of Schrödinger Bridge for applications in generative modeling, unpaired image translation, crowd navigation, and opinion depolarization.
 
-First-author papers: ICML 2026, NeurIPS 2025, ICLR 2025 (Oral, top 1.8%), ICLR 2024.
+In summer 2026, I was a Machine Learning Research Associate at Morgan Stanley ML Research in New York, mentored by [Wei Deng](https://scholar.google.com/citations?user=IYiyxssAAAAJ&hl=en).
 
 - [CV (PDF)](https://panostheo98.github.io/Panagiotis_Theodoropoulos_CV.pdf)
 - [Google Scholar](https://scholar.google.com/citations?user=1TNqTOYAAAAJ&hl=en)
@@ -102,8 +102,6 @@ Neural networks and neural ODEs tend to be vulnerable to adversarial attacks, re
 - Jan 2024: [A Robust Differential Neural ODE Optimizer](https://openreview.net/forum?id=zbOSJ3CATY) was accepted at ICLR 2024.
 
 ## Selected Research
-
-I focus on incorporating optimality and domain-specific structures into diffusion models, aiming to deepen theoretical insights and create scalable algorithms. My research lies at the intersection of dynamic optimal transport and stochastic optimal control, contributing mainly in the field of Schrödinger Bridge for applications in generative modeling, unpaired image translation, crowd navigation, and opinion depolarization.
 
 My research spans four main areas that contribute to a principled understanding of deep learning systems and their optimization dynamics:
 
