@@ -14,15 +14,16 @@
   font-display: swap;
 }
 
-/* Colors, focus and motion follow dtheo/ui's Carbon dark preset (ui.dtheo.dev): neutral
-   surfaces, one link blue, and color reserved for meaning. Amber marks light and honors. */
+/* Focus and motion follow dtheo/ui's Carbon dark preset (ui.dtheo.dev), on a warm charcoal
+   canvas: one link blue, and color reserved for meaning. Amber marks honors. */
 :root {
   color-scheme: dark;
-  --background: #070707;
-  --card: #101010;
-  --foreground: #f5f5f5;
-  --muted-foreground: #b1b1b1;
-  --subtle-foreground: #9b9b9b;
+  --background: #100f0e;
+  --card: #181715;
+  --foreground: #ebe8e3;
+  --muted-foreground: #b4b0a9;
+  --subtle-foreground: #9d988f;
+  --figure-paper: #f1eee8;
   --border: rgb(255 255 255 / 0.1);
   --border-strong: rgb(255 255 255 / 0.18);
   --muted: rgb(255 255 255 / 0.055);
@@ -76,6 +77,9 @@ a {
 }
 h1, h2, h3, h4, p, ul, ol, pre { margin: 0; }
 h1, h2, h3, h4 { font-weight: 400; text-wrap: balance; }
+/* Body text sets font-size-adjust from Public Sans; serif text computes its own ratio, or it
+   would inherit the sans x-height and render larger than its size. */
+h1, h2, h3, h4, .footer-name { font-size-adjust: from-font; }
 p, li { text-wrap: pretty; }
 strong { font-weight: 600; }
 /* The page's scroll padding keeps anchor targets and keyboard focus clear of the sticky header. */
@@ -154,8 +158,7 @@ main:focus { outline: none; }
 .hero {
   position: relative;
   overflow: clip;
-  padding-block: clamp(3.5rem, 7vw, 6.5rem) clamp(4rem, 8vw, 7rem);
-  border-top: 0;
+  padding-block: clamp(3rem, 6vw, 5rem) clamp(3rem, 6vw, 4.5rem);
   isolation: isolate;
 }
 .hero::before,
@@ -166,10 +169,10 @@ main:focus { outline: none; }
   content: "";
   pointer-events: none;
 }
-/* One warm light source behind the portrait; the copy stays on the dark side. */
+/* One warm light behind the portrait; the copy stays on the dark side. */
 .hero::before {
   background:
-    radial-gradient(34rem 28rem at 80% 42%, rgb(252 185 83 / 0.11), transparent 70%),
+    radial-gradient(34rem 28rem at 80% 42%, rgb(252 185 83 / 0.08), transparent 70%),
     radial-gradient(60rem 36rem at 90% 0%, rgb(255 255 255 / 0.035), transparent 70%);
 }
 .hero::after {
@@ -193,14 +196,14 @@ main:focus { outline: none; }
 h1 {
   margin-top: 1.25rem;
   font-family: var(--serif);
-  font-size: clamp(2.25rem, 0.8rem + 4.2vw, 6.25rem);
+  font-size: clamp(2.25rem, 0.8rem + 3.4vw, 4.25rem);
   line-height: 0.96;
   letter-spacing: -0.03em;
 }
 /* "Theodoropoulos" sets the width, so the name scales with its column, not the viewport. */
 @supports (font-size: 1cqi) {
   .hero-copy { container-type: inline-size; }
-  h1 { font-size: clamp(2.25rem, 13.2cqi, 6.25rem); }
+  h1 { font-size: clamp(2.25rem, 13cqi, 4.25rem); }
 }
 h1 span { display: block; }
 .biography { max-width: 37rem; margin-top: 2.25rem; }
@@ -241,7 +244,7 @@ h1 span { display: block; }
   min-height: 2.75rem;
   padding: 0 1.25rem;
   border-radius: var(--radius-control);
-  color: #0f0f0f;
+  color: var(--background);
   background: var(--foreground);
   font-size: 0.9375rem;
   font-weight: 600;
@@ -258,18 +261,8 @@ h1 span { display: block; }
   text-decoration-color: transparent;
 }
 
-/* Portrait with the bridge illustration around it */
-.hero-media { position: relative; display: grid; justify-items: center; margin: 0; }
-.js .bridge-caption { display: block; }
-.bridge {
-  position: absolute;
-  z-index: 0;
-  inset: -32% -62%;
-  -webkit-mask-image: radial-gradient(closest-side, #000 58%, transparent 100%);
-  mask-image: radial-gradient(closest-side, #000 58%, transparent 100%);
-  pointer-events: none;
-}
-.bridge canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+/* Portrait */
+.hero-media { display: grid; justify-items: center; margin: 0; }
 .profile-frame {
   position: relative;
   z-index: 1;
@@ -283,21 +276,10 @@ h1 span { display: block; }
 }
 /* The crop Panagiotis chose for the original photo: his face, centered. */
 .profile-picture { position: absolute; top: -88%; left: -80%; width: 180%; max-width: none; height: auto; }
-.bridge-caption {
-  display: none;
-  position: relative;
-  z-index: 1;
-  max-width: 17rem;
-  margin-top: 4.5rem;
-  color: var(--subtle-foreground);
-  font-family: var(--mono);
-  font-size: 0.75rem;
-  line-height: 1.5;
-  text-align: center;
-}
 
 /* Sections */
 .section { padding-block: clamp(4rem, 8vw, 6.5rem); border-top: 1px solid var(--border); }
+.hero.section { border-top: 0; }
 .section-title {
   font-family: var(--serif);
   font-size: clamp(2.25rem, 1.6rem + 2.2vw, 3.5rem);
@@ -339,7 +321,7 @@ h1 span { display: block; }
 .direction-index { grid-row: 1 / span 2; padding-top: 0.45rem; color: var(--subtle-foreground); font-family: var(--mono); font-size: 0.8125rem; }
 .direction h3 { font-family: var(--serif); font-size: clamp(1.4rem, 1.15rem + 0.7vw, 1.75rem); line-height: 1.2; letter-spacing: -0.01em; }
 .direction-paper { color: var(--subtle-foreground); font-size: 0.875rem; }
-.direction-paper::after { display: inline-block; margin-left: 0.4rem; content: "↓"; }
+.direction-paper::after { display: inline-block; margin-left: 0.4rem; content: "↑"; }
 .focus-block {
   display: grid;
   grid-template-columns: 12rem minmax(0, 1fr);
@@ -387,9 +369,10 @@ h1 span { display: block; }
   overflow: hidden;
   border: 1px solid var(--border);
   border-radius: 8px;
-  background: #fff;
+  background: var(--figure-paper);
 }
-.publication-figure img { width: 100%; height: auto; aspect-ratio: 16 / 10; padding: 0.5rem; object-fit: contain; }
+/* Multiply turns the figures' white into the warm paper behind them. */
+.publication-figure img { width: 100%; height: auto; aspect-ratio: 16 / 10; padding: 0.5rem; object-fit: contain; mix-blend-mode: multiply; }
 .oral-badge {
   display: table;
   min-height: 1.5rem;
@@ -415,7 +398,7 @@ h1 span { display: block; }
   border: 1px solid var(--border-strong);
   border-radius: 8px;
   color: var(--foreground);
-  background: #161616;
+  background: var(--card);
   box-shadow: 0 12px 32px rgb(0 0 0 / 0.5);
   font-size: 0.875rem;
   line-height: 1.55;
@@ -486,7 +469,7 @@ h1 span { display: block; }
 .copy-button.is-copied .check-icon { opacity: 1; scale: 1; filter: none; }
 .publication-bibtex pre {
   overflow-x: auto;
-  color: #d4d4d4;
+  color: var(--muted-foreground);
   font-family: var(--mono);
   font-size: 0.8125rem;
   line-height: 1.65;
@@ -563,7 +546,7 @@ h1 span { display: block; }
   :is(.biography, .research-copy, .section-intro, .news-list, .bullet-list, .teaching-card, .footer-contact) a:hover { color: var(--link-hover); text-decoration-color: currentColor; }
   .nav-list a:hover, .hero-social a:hover, .footer-links a:hover { color: var(--foreground); }
   .hero-social a:hover, .proof-list a:hover, .publication h3 a:hover { text-decoration-color: currentColor; }
-  .button:hover { background: #d4d4d4; }
+  .button:hover { background: color-mix(in srgb, var(--foreground) 82%, var(--background)); }
   .action:hover, .copy-button:hover { border-color: var(--border-strong); color: var(--foreground); background: var(--muted); }
   .direction:hover .direction-paper { color: var(--muted-foreground); }
 }
@@ -581,7 +564,7 @@ h1 span { display: block; }
   }
   .direction-paper::after { transition: translate var(--hover) var(--ease-out); }
   @media (hover: hover) and (pointer: fine) {
-    .direction:hover .direction-paper::after { translate: 0 2px; }
+    .direction:hover .direction-paper::after { translate: 0 -2px; }
   }
 }
 /* After a jump from the hero or a research direction, mark the paper that was reached. */
@@ -596,7 +579,6 @@ h1 span { display: block; }
 
 @media (max-width: 64rem) {
   .hero-grid { grid-template-columns: minmax(0, 1fr) 16rem; gap: 3rem; }
-  .bridge { inset: -30% -38%; }
   .publication {
     grid-template-columns: minmax(0, 1fr) 13rem;
     grid-template-areas: "venue figure" "body figure";
@@ -646,8 +628,6 @@ h1 span { display: block; }
   .hero-grid { grid-template-columns: minmax(0, 1fr); gap: 3.5rem; }
   .hero::before { background: radial-gradient(26rem 26rem at 50% 78%, rgb(252 185 83 / 0.12), transparent 70%); }
   .hero-media { width: 15rem; justify-self: center; }
-  .bridge { inset: -30% -55%; }
-  .bridge-caption { margin-top: 3.75rem; }
   .research-list { grid-template-columns: minmax(0, 1fr); margin-top: 2.5rem; }
   .publication { grid-template-columns: minmax(0, 1fr); grid-template-areas: "venue" "figure" "body"; gap: 0.9rem; padding-block: 1.75rem; }
   .publication-venue { font-size: 1.25rem; }
@@ -668,13 +648,12 @@ h1 span { display: block; }
 @media (forced-colors: active) {
   :where(a, button):focus-visible { outline-color: Highlight; }
   .button, .action, .copy-button, .oral-badge { border: 1px solid ButtonText; }
-  .bridge { display: none; }
 }
 
 @media print {
   :root { color-scheme: light; --background: #fff; --card: #fff; --foreground: #000; --muted-foreground: #333; --subtle-foreground: #555; --border: #bbb; --link: #000; --link-hover: #000; }
   body { font-size: 10pt; }
-  .site-header, .skip-link, .bridge, .bridge-caption, .publication-actions, .hero::before, .hero::after { display: none; }
+  .site-header, .skip-link, .publication-actions, .hero::before, .hero::after { display: none; }
   .js .publication-panel:not(.is-open) { display: none; }
   .container { width: 100%; }
   .section, .hero { padding-block: 1.25rem; }
@@ -682,7 +661,7 @@ h1 span { display: block; }
   .profile-frame { box-shadow: none; }
   h1 { font-size: 32pt; }
   .publication, .news-list li, .direction, .subsection { break-inside: avoid; }
-  .button { border: 1px solid #000; color: #000; background: none; }
+  .button, .button:hover { border: 1px solid #000; color: #000; background: none; }
   .oral-badge, .proof-note { color: #000; background: none; }
   .publication-bibtex pre, .publication-panel p { color: #000; }
   .publication-panel { border-color: #bbb; }

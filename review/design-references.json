@@ -33,13 +33,7 @@
     },
     {
       "query": "dark hero section with grainy gradient background",
-      "used": [
-        {
-          "name": "Grok",
-          "url": "https://mobbin.com/sites/sections/92706881-cc9a-40f8-a3d4-c491bd0c364b",
-          "informed": "a single warm light source on a black canvas"
-        }
-      ]
+      "used": []
     },
     {
       "query": "personal portfolio hero with portrait, dark",
@@ -54,7 +48,7 @@
     {
       "name": "Grainient freebies",
       "url": "https://grainient.supply/freebies",
-      "informed": "grain scale and light placement; no Grainient asset is used, the grain is an SVG in this repo"
+      "informed": "grain scale in the hero; no Grainient asset is used, the grain is an SVG in this repo"
     },
     {
       "name": "Researcher sites",

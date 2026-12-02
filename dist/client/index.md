@@ -15,19 +15,6 @@ First-author papers: ICML 2026, NeurIPS 2025, ICLR 2025 (Oral, top 1.8%), ICLR 2
 - [X](https://x.com/panostheo_)
 - Email: [ptheodor3@gatech.edu](mailto:ptheodor3@gatech.edu)
 
-## Selected Research
-
-I focus on incorporating optimality and domain-specific structures into diffusion models, aiming to deepen theoretical insights and create scalable algorithms. My research lies at the intersection of dynamic optimal transport and stochastic optimal control, contributing mainly in the field of Schrödinger Bridge for applications in generative modeling, unpaired image translation, crowd navigation, and opinion depolarization.
-
-My research spans four main areas that contribute to a principled understanding of deep learning systems and their optimization dynamics:
-
-1. Game-Theoretical Robust Optimization for Deep Learning: ICLR 2024, A Robust Differential Neural ODE Optimizer
-2. Diffusion Models for Generative Modeling: ICLR 2025 Oral, Feedback Schrödinger Bridge Matching
-3. Multi-Marginal Diffusion Models for Time-Series Imputation and Biological Sequencing: NeurIPS 2025, Momentum Multi-Marginal Schrödinger Bridge Matching
-4. Stochastic Optimal Control on General Graph Topologies: ICML 2026, Generalized Schrödinger Bridge on Graphs
-
-Current focus: stochastic optimal control, LLM alignment, Schrödinger bridges, generative modeling, optimal transport, nonlinear diffusion models.
-
 ## Selected Publications
 
 See my [Google Scholar](https://scholar.google.com/citations?user=1TNqTOYAAAAJ&hl=en) profile for the complete list.
@@ -113,6 +100,19 @@ Neural networks and neural ODEs tend to be vulnerable to adversarial attacks, re
 - Jun 2025: [Momentum Multi-Marginal Schrödinger Bridge Matching](https://arxiv.org/abs/2506.10168) was accepted at NeurIPS 2025.
 - Feb 2025: [Feedback Schrödinger Bridge Matching](https://arxiv.org/abs/2410.14055) was accepted as an oral presentation at ICLR 2025.
 - Jan 2024: [A Robust Differential Neural ODE Optimizer](https://openreview.net/forum?id=zbOSJ3CATY) was accepted at ICLR 2024.
+
+## Selected Research
+
+I focus on incorporating optimality and domain-specific structures into diffusion models, aiming to deepen theoretical insights and create scalable algorithms. My research lies at the intersection of dynamic optimal transport and stochastic optimal control, contributing mainly in the field of Schrödinger Bridge for applications in generative modeling, unpaired image translation, crowd navigation, and opinion depolarization.
+
+My research spans four main areas that contribute to a principled understanding of deep learning systems and their optimization dynamics:
+
+1. Game-Theoretical Robust Optimization for Deep Learning: ICLR 2024, A Robust Differential Neural ODE Optimizer
+2. Diffusion Models for Generative Modeling: ICLR 2025 Oral, Feedback Schrödinger Bridge Matching
+3. Multi-Marginal Diffusion Models for Time-Series Imputation and Biological Sequencing: NeurIPS 2025, Momentum Multi-Marginal Schrödinger Bridge Matching
+4. Stochastic Optimal Control on General Graph Topologies: ICML 2026, Generalized Schrödinger Bridge on Graphs
+
+Current focus: stochastic optimal control, LLM alignment, Schrödinger bridges, generative modeling, optimal transport, nonlinear diffusion models.
 
 ## Service
 

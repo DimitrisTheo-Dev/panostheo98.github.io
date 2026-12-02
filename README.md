@@ -11,8 +11,7 @@ npm run build    # copies the site to dist/client
 ```
 
 Content lives in `index.html` and styles in `assets/site.css`. `assets/site.js` handles the current
-section, the Oral explanation, the Abstract and BibTeX panels and copying. `assets/bridge.js` draws
-the hero illustration.
+section, the Oral explanation, the Abstract and BibTeX panels and copying.
 
 ## Updating a paper
 
@@ -27,22 +26,20 @@ its `ScholarlyArticle` in the JSON-LD, its section in `index.md`, and its line i
 
 ## Design
 
-The page is built for a reader from a research lab who has a minute: who he is, his first-author
-papers and how to reach him are on the first screen. Colors, the focus ring and motion follow the
-Carbon dark preset of [dtheo/ui](https://ui.dtheo.dev). Newsreader sets the display type, Public Sans
-the text, and a system mono the labels.
+The page is built for a reader from a research lab who has a minute. The hero says who he is, lists
+his first-author papers and links his CV and profiles; Selected Publications follows straight
+after it, then News, Selected Research, and service, talks and teaching.
 
-The hero illustration draws samples from Gaussian noise along Brownian bridges to a ring around the
-portrait. It plays once for about 2.6 seconds, then rests on a fixed, seeded frame. Reduced motion,
-a hidden tab or a scrolled page draws the final frame at once. The grain is a 341-byte SVG; no
-image asset was added.
+The canvas is a warm charcoal (`#100f0e`) with softened white text, about 15:1, which is easier to
+read at length than pure black; figures sit on warm paper. The focus ring and motion follow the
+Carbon dark preset of [dtheo/ui](https://ui.dtheo.dev). Newsreader sets names, titles and
+headings, Public Sans the text, and a system mono the labels and dates.
 
 References, from Mobbin: [Waabi](https://mobbin.com/sites/sections/9aaa2fb5-80ec-483f-98b3-e3dcf5217ffb)
 and [Anthropic](https://mobbin.com/sites/sections/d5bb06da-6fc9-42c0-a989-28c0b7321375) for the
 publication rows, [OpenAI](https://mobbin.com/sites/sections/1e4d6891-db02-4b62-8ae8-8addb56aa87e)
-for the label and list columns, [Grok](https://mobbin.com/sites/sections/92706881-cc9a-40f8-a3d4-c491bd0c364b)
-for a single warm light on black. Grainient's grainy gradients informed the grain, which is
-redrawn here in CSS and SVG.
+for the label and list columns. Grainient's grainy gradients informed the faint grain in the hero,
+which is a 341-byte SVG in this repo.
 
 ## For agents and search
 
@@ -77,6 +74,5 @@ npm test
 skipped in WebKit, which cannot grant clipboard access in tests. They cover
 content and link preservation, structured data, the crawler files, keyboard and menu behavior, axe
 (WCAG 2.2 AA), reflow from 320 to 1920 px and at 200% text, the page without JavaScript, motion or
-web fonts, the Oral explanation, the paper panels, figures and BibTeX copy, the illustration under
-reduced motion, `llms.txt`, `index.md`, the About, Contact, Privacy and 404 pages. Screenshots and
+web fonts, the Oral explanation, the paper panels, figures and BibTeX copy, `llms.txt`, `index.md`, the About, Contact, Privacy and 404 pages. Screenshots and
 results are in [review/](review/).

@@ -136,8 +136,9 @@ test('all page resources load locally with no browser errors', async ({ page }) 
 test('section links reach visible headings and expose the current location', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/');
-  await expect(page.locator('.primary-nav a')).toHaveText(['About', 'Research', 'Publications', 'News']);
-  for (const id of ['research', 'publications', 'news', 'about']) {
+  // The page order is hero, publications, news, research; the navigation follows it.
+  await expect(page.locator('.primary-nav a')).toHaveText(['About', 'Publications', 'News', 'Research']);
+  for (const id of ['publications', 'news', 'research', 'about']) {
     await openMenuIfNeeded(page);
     const link = page.locator(`.primary-nav a[href="#${id}"]`);
     await link.click();
@@ -335,20 +336,4 @@ test('abstracts and citations stay readable without JavaScript', async ({ browse
   for (const panel of await page.locator('.publication-panel').all()) await expect(panel).toBeVisible();
   await expect(page.locator('.publication-toggle, .copy-button').first()).toBeHidden();
   await context.close();
-});
-
-test('the hero illustration settles at once under reduced motion and draws around the portrait', async ({ page }) => {
-  await page.emulateMedia({ reducedMotion: 'reduce' });
-  await page.goto('/');
-  const bridge = page.locator('.bridge');
-  await expect(bridge).toHaveAttribute('data-state', 'settled', { timeout: 1500 });
-  await expect(bridge).toHaveAttribute('aria-hidden', 'true');
-  const lit = await page.locator('.bridge-heads').evaluate(canvas => {
-    const { data } = canvas.getContext('2d').getImageData(0, 0, canvas.width, canvas.height);
-    let count = 0;
-    for (let i = 3; i < data.length; i += 4) if (data[i] > 0) count += 1;
-    return count;
-  });
-  expect(lit).toBeGreaterThan(500);
-  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(page.viewportSize().width);
 });

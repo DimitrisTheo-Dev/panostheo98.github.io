@@ -68,5 +68,23 @@
     "screen reader speech",
     "Lighthouse after this change",
     "Firefox"
-  ]
+  ],
+  "design": {
+    "layout": "hero, then Selected Publications, News, Selected Research, service",
+    "canvas": "warm charcoal #100f0e, text #ebe8e3",
+    "fonts": [
+      "Newsreader",
+      "Public Sans",
+      "system mono"
+    ],
+    "illustration": "not used"
+  },
+  "focusAndTooltip": {
+    "focusUnderStickyHeader": 0,
+    "oralExplanationOnKeyboardFocus": true,
+    "widths": [
+      390,
+      1440
+    ]
+  }
 }
