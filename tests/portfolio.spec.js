@@ -5,13 +5,23 @@ import { createHash } from 'node:crypto';
 
 const original = JSON.parse(readFileSync(new URL('./fixtures/original-content.json', import.meta.url)));
 const cvFilename = 'Panagiotis_Theodoropoulos_CV.pdf';
+const expectedAssets = {
+  ...original.assets,
+  'MyCV.pdf': 'fc95f72ca9e32f5042c11cfcaf9aabf9fdc7dd91aa4489ab897baff2a14768f1',
+};
+const prestoNewsLink = {
+  href: 'https://arxiv.org/abs/2610.13171',
+  text: 'PreSTO: Predictive Subtree Prefetching for Fast LLM Power Sampling',
+  label: null,
+};
 // The requested CV rename is the only URL change from the original snapshot.
 const currentFilename = file => file === 'MyCV.pdf' ? cvFilename : file;
 // These four header shortcuts were explicitly removed at the owner's request.
 const removedHeaderLinks = new Set(['#service|Service', '#talks|Talks', '#teaching|Teaching', 'MyCV.pdf|CV']);
 const expectedLinks = original.links
   .filter(link => !removedHeaderLinks.has(`${link.href}|${link.text}`))
-  .map(link => ({ ...link, href: currentFilename(link.href) }));
+  .map(link => ({ ...link, href: currentFilename(link.href) }))
+  .concat(prestoNewsLink);
 const normalize = text => text.replace(/\s+/g, ' ').trim();
 
 async function openMenuIfNeeded(page) {
@@ -19,16 +29,18 @@ async function openMenuIfNeeded(page) {
   if (await menu.isVisible()) await menu.click();
 }
 
-test('preserves every original text block, link, metadata field and source asset', async ({ page, request }) => {
+test('preserves the portfolio and serves the updated CV and news', async ({ page, request }) => {
   await page.goto('/');
   await openMenuIfNeeded(page);
   const text = normalize(await page.locator('body').innerText());
-  // The user explicitly requested refreshing the footer date after the redesign.
   for (const block of original.textBlocks) {
-    const expected = block === 'Last updated Aug 11, 2026' ? 'Last updated Oct 14, 2026' : block;
+    const expected = block === 'Last updated Aug 11, 2026' ? 'Last updated Dec 2, 2026' : block;
     expect(text, block).toContain(expected);
   }
-  await expect(page.locator('.footer-updated time')).toHaveAttribute('datetime', '2026-10-14');
+  await expect(page.locator('.footer-updated time')).toHaveAttribute('datetime', '2026-12-02');
+  const latestNews = page.locator('#news li').first();
+  await expect(latestNews.locator('time')).toHaveAttribute('datetime', '2026-10');
+  await expect(latestNews.getByRole('link')).toHaveAttribute('href', prestoNewsLink.href);
 
   const actualLinks = await page.locator('a').evaluateAll(links => links.map(a => ({
     href: a.getAttribute('href'),
@@ -53,7 +65,7 @@ test('preserves every original text block, link, metadata field and source asset
   // SEO adds relationships, while every original fact about the researcher stays intact.
   expect({ '@context': structuredData['@context'], ...person })
     .toMatchObject(JSON.parse(original.structuredData));
-  for (const [file, digest] of Object.entries(original.assets)) {
+  for (const [file, digest] of Object.entries(expectedAssets)) {
     const response = await request.get('/' + currentFilename(file));
     expect(response.ok()).toBeTruthy();
     expect(createHash('sha256').update(await response.body()).digest('hex')).toBe(digest);

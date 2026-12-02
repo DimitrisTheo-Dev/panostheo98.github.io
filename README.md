@@ -15,13 +15,13 @@ npm run build
 
 Node.js and Python 3 are needed for these commands. The build itself only uses a POSIX shell. All content lives in `index.html`; styles live in `assets/site.css`. The menu initializes inline before the main content renders to prevent layout shift. `assets/site.js` updates the current navigation section.
 
-The CV is served as `Panagiotis_Theodoropoulos_CV.pdf`, with its contents unchanged. The portrait JPEG and social preview image remain at their original URLs. Responsive WebP copies reduce portrait transfer size. Fonts and their OFL licenses are included in `assets/fonts`.
+The CV is served as `Panagiotis_Theodoropoulos_CV.pdf`. The portrait JPEG and social preview image remain at their original URLs. Responsive WebP copies reduce portrait transfer size. Fonts and their OFL licenses are included in `assets/fonts`.
 
 ## Content preservation
 
-The source of truth is the root `index.html` and original assets at upstream commit `9041d5a`. The regression fixture records all 65 text blocks, 35 links, metadata, structured data, and SHA-256 hashes of the original CV and images. Tests check the rendered page against that fixture, including link labels, destinations and multiplicity. Explicit exceptions cover the CV filename change, the refreshed footer date, and removal of the Service, Talks, Teaching and CV header shortcuts. Those sections and the hero CV link remain available.
+The regression baseline is the root `index.html` and original assets at upstream commit `9041d5a`. The regression fixture records all 65 text blocks, 35 links, metadata, structured data, and SHA-256 hashes of the original CV and images. Tests check the rendered page against that fixture, including link labels, destinations and multiplicity. Explicit exceptions cover the CV filename and preprint updates, the PreSTO news item, the refreshed footer date, and removal of the Service, Talks, Teaching and CV header shortcuts. Those sections and the hero CV link remain available.
 
-The pre-existing `dist/client` was stale: it lacked the September news item, contained an older version of the CV, and retained a sentence already removed from the root source. The build now synchronizes the distribution with the current source. The root CV is byte-for-byte unchanged; its existing preprint addition now also reaches the built copy. The biography, publications, authors, service entries, talks, teaching details and external destinations remain intact.
+The pre-existing `dist/client` was stale: it lacked the September news item, contained an older version of the CV, and retained a sentence already removed from the root source. The build now synchronizes the distribution with the current source. Both copies of the CV include PreSTO directly below Explore Broadly, Reason Sharply in Preprints. The biography, publications, authors, service entries, talks, teaching details and external destinations remain intact.
 
 ## Search discovery
 
@@ -75,7 +75,7 @@ The Oral explanation uses the [official ICLR 2025 fact sheet](https://media.iclr
 
 Profile links use aligned text rows with external-link cues and an envelope for email. Desktop uses two columns below the portrait; mobile places four rows beside it and the CV below. Chromium and WebKit checks at 12 widths from 320 to 1920 pixels verify targets of at least 44 × 44 pixels without overlaps, including doubled text. All four links retain visible keyboard focus in DOM order. The grouped text links in [Mother Design on Mobbin](https://mobbin.com/sites/sections/ecbaa0a2-e865-4b45-a5ea-0f67b4cb9794) informed this arrangement.
 
-The footer update date was changed to October 14, 2026 at the owner's request. The preservation checks explicitly allow this date change while retaining the original content fixture.
+The footer update date was changed to December 2, 2026 with the PreSTO news item. The preservation checks explicitly allow this date change while retaining the original content fixture.
 
 Selected Research presents the four original directions as medium-weight Public Sans headings in two columns, stacking on mobile. Titles scale from 18 to 24px at the default browser size, with no underlines and small inline external-link arrows. This section uses neutral off-white links and arrows that shift from `#f5f5f5` to a distinct soft gray-white (`#c7c7c7`) on hover, with no shimmer or glow. Keyboard focus remains visible; forced-color mode uses system link colors. Open spacing replaces divider rows. The research layouts in [Overmind on Mobbin](https://mobbin.com/sites/sections/1b665755-3726-48ea-9f9c-32e8c2c7914b) informed the grouping. Chromium and WebKit checks cover reflow, enlarged text and accessible links.
 
