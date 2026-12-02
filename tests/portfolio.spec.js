@@ -18,10 +18,50 @@ const prestoNewsLink = {
 const currentFilename = file => file === 'MyCV.pdf' ? cvFilename : file;
 // These four header shortcuts were explicitly removed at the owner's request.
 const removedHeaderLinks = new Set(['#service|Service', '#talks|Talks', '#teaching|Teaching', 'MyCV.pdf|CV']);
+// The research directions now lead to their paper on this page, where its PDF, code and BibTeX are.
+const directionPapers = {
+  'Game-Theoretical Robust Optimization for Deep Learning': ['gtsono', 'ICLR 2024 · A Robust Differential Neural ODE Optimizer'],
+  'Diffusion Models for Generative Modeling': ['fsbm', 'ICLR 2025 Oral · Feedback Schrödinger Bridge Matching'],
+  'Multi-Marginal Diffusion Models for Time-Series Imputation and Biological Sequencing': ['3msbm', 'NeurIPS 2025 · Momentum Multi-Marginal Schrödinger Bridge Matching'],
+  'Stochastic Optimal Control on General Graph Topologies': ['gsbog', 'ICML 2026 · Generalized Schrödinger Bridge on Graphs'],
+};
+const directionIndex = Object.keys(directionPapers);
+const papers = {
+  gsbog: 'Generalized Schrödinger Bridge on Graphs',
+  '3msbm': 'Momentum Multi-Marginal Schrödinger Bridge Matching',
+  fsbm: 'Feedback Schrödinger Bridge Matching',
+  gtsono: 'A Robust Differential Neural ODE Optimizer',
+};
+const paperLink = (href, action, id) => ({ href, text: `${action} for ${papers[id]}`, label: null });
+const addedLinks = [
+  { href: '#paper-gsbog', text: 'ICML 2026', label: null },
+  { href: '#paper-3msbm', text: 'NeurIPS 2025', label: null },
+  { href: '#paper-fsbm', text: 'ICLR 2025 Oral, top 1.8%', label: null },
+  { href: '#paper-gtsono', text: 'ICLR 2024', label: null },
+  { href: 'https://github.com/panostheo98', text: 'GitHub', label: 'GitHub' },
+  paperLink('https://arxiv.org/pdf/2602.04675', 'PDF', 'gsbog'),
+  paperLink('https://openreview.net/forum?id=b7BjkrfNjw', 'OpenReview', 'gsbog'),
+  paperLink('https://arxiv.org/pdf/2506.10168', 'PDF', '3msbm'),
+  paperLink('https://github.com/panostheo98/3MSBM', 'Code', '3msbm'),
+  paperLink('https://openreview.net/forum?id=C7BIQRM57T', 'OpenReview', '3msbm'),
+  paperLink('https://arxiv.org/pdf/2410.14055', 'PDF', 'fsbm'),
+  paperLink('https://github.com/panostheo98/FSBM', 'Code', 'fsbm'),
+  paperLink('https://openreview.net/forum?id=k3tbMMW8rH', 'OpenReview', 'fsbm'),
+  paperLink('https://openreview.net/pdf?id=zbOSJ3CATY', 'PDF', 'gtsono'),
+  { href: 'about/', text: 'About', label: null },
+  { href: 'contact/', text: 'Contact', label: null },
+  { href: 'privacy/', text: 'Privacy', label: null },
+  { href: 'llms.txt', text: 'llms.txt', label: null },
+];
 const expectedLinks = original.links
   .filter(link => !removedHeaderLinks.has(`${link.href}|${link.text}`))
-  .map(link => ({ ...link, href: currentFilename(link.href) }))
-  .concat(prestoNewsLink);
+  .map(link => {
+    if (!(link.text in directionPapers)) return { ...link, href: currentFilename(link.href) };
+    const [id, paper] = directionPapers[link.text];
+    const number = String(directionIndex.indexOf(link.text) + 1).padStart(2, '0');
+    return { href: `#paper-${id}`, text: `${number} ${link.text} ${paper}`, label: null };
+  })
+  .concat(prestoNewsLink, addedLinks);
 const normalize = text => text.replace(/\s+/g, ' ').trim();
 
 async function openMenuIfNeeded(page) {
@@ -61,10 +101,16 @@ test('preserves the portfolio and serves the updated CV and news', async ({ page
     }
   }
   const structuredData = JSON.parse(await page.locator('script[type="application/ld+json"]').textContent());
-  const person = structuredData['@graph'].find(node => node['@type'] === 'Person');
+  // The Person is nested in the ProfilePage, as in Google's profile page examples.
+  const person = structuredData['@graph'].find(node => node['@type'] === 'ProfilePage').mainEntity;
+  expect(person['@type']).toBe('Person');
   // SEO adds relationships, while every original fact about the researcher stays intact.
-  expect({ '@context': structuredData['@context'], ...person })
-    .toMatchObject(JSON.parse(original.structuredData));
+  // The only new profile is GitHub, where the FSBM and 3MSBM code lives.
+  const originalPerson = JSON.parse(original.structuredData);
+  const github = 'https://github.com/panostheo98';
+  expect([...person.sameAs].sort()).toEqual([...originalPerson.sameAs, github].sort());
+  expect({ '@context': structuredData['@context'], ...person, sameAs: person.sameAs.filter(url => url !== github) })
+    .toMatchObject(originalPerson);
   for (const [file, digest] of Object.entries(expectedAssets)) {
     const response = await request.get('/' + currentFilename(file));
     expect(response.ok()).toBeTruthy();
@@ -246,4 +292,63 @@ test('oral explanation supports hover, keyboard, touch and dismissal', async ({ 
   await page.keyboard.press('Escape');
   await expect(tooltip).toBeHidden();
   await expect(oral).toBeFocused();
+});
+
+test('each paper opens its abstract or BibTeX, one at a time, and copies the citation', async ({ page, browserName, context }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/');
+  for (const paper of await page.locator('.publication').all()) {
+    const abstract = paper.getByRole('button', { name: /^Abstract/ });
+    const bibtex = paper.getByRole('button', { name: /^BibTeX/ });
+    const abstractPanel = paper.locator('.publication-panel').first();
+    const bibtexPanel = paper.locator('.publication-bibtex');
+    await expect(abstractPanel).toBeHidden();
+    await abstract.click();
+    await expect(abstract).toHaveAttribute('aria-expanded', 'true');
+    await expect(abstractPanel).toBeVisible();
+    await expect(abstractPanel.locator('p')).not.toBeEmpty();
+    await bibtex.click();
+    await expect(abstract).toHaveAttribute('aria-expanded', 'false');
+    await expect(abstractPanel).toBeHidden();
+    await expect(bibtexPanel).toBeVisible();
+    await expect(bibtexPanel.locator('code')).toContainText(/^@\w+\{\w+,\n[\s\S]*author\s+= \{[^}]*Panagiotis Theodoropoulos/);
+    await bibtex.click();
+    await expect(bibtexPanel).toBeHidden();
+  }
+  test.skip(browserName !== 'chromium', 'Only Chromium lets a test grant clipboard access.');
+  await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+  const paper = page.locator('#paper-fsbm');
+  await paper.getByRole('button', { name: /^BibTeX/ }).click();
+  await paper.getByRole('button', { name: 'Copy' }).click();
+  await expect(paper.getByRole('button', { name: 'Copied' })).toBeVisible();
+  await expect(page.getByRole('status')).toHaveText('BibTeX copied to the clipboard.');
+  const copied = await page.evaluate(() => navigator.clipboard.readText());
+  expect(copied).toBe(await paper.locator('.publication-bibtex code').textContent());
+  expect(copied).toContain('booktitle = {The Thirteenth International Conference on Learning Representations}');
+});
+
+test('abstracts and citations stay readable without JavaScript', async ({ browser }) => {
+  const context = await browser.newContext({ javaScriptEnabled: false });
+  const page = await context.newPage();
+  await page.goto('http://127.0.0.1:4173/');
+  await expect(page.locator('.publication-panel')).toHaveCount(8);
+  for (const panel of await page.locator('.publication-panel').all()) await expect(panel).toBeVisible();
+  await expect(page.locator('.publication-toggle, .copy-button').first()).toBeHidden();
+  await context.close();
+});
+
+test('the hero illustration settles at once under reduced motion and draws around the portrait', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/');
+  const bridge = page.locator('.bridge');
+  await expect(bridge).toHaveAttribute('data-state', 'settled', { timeout: 1500 });
+  await expect(bridge).toHaveAttribute('aria-hidden', 'true');
+  const lit = await page.locator('.bridge-heads').evaluate(canvas => {
+    const { data } = canvas.getContext('2d').getImageData(0, 0, canvas.width, canvas.height);
+    let count = 0;
+    for (let i = 3; i < data.length; i += 4) if (data[i] > 0) count += 1;
+    return count;
+  });
+  expect(lit).toBeGreaterThan(500);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(page.viewportSize().width);
 });
