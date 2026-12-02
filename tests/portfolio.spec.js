@@ -232,9 +232,16 @@ test('all original section destinations exist and the CV remains downloadable', 
   expect((await response.body()).subarray(0, 4).toString()).toBe('%PDF');
 });
 
+test('the current focus section follows the introduction', async ({ page }) => {
+  await page.goto('/');
+  const order = await page.locator('main > section').evaluateAll(sections => sections.map(section => section.id));
+  expect(order.slice(0, 3)).toEqual(['about', 'focus', 'publications']);
+});
+
 test('focus topics are a labeled list', async ({ page }) => {
   await page.goto('/');
-  await expect(page.locator('.focus-label')).toHaveText('Current focus');
+  await expect(page.locator('#focus h2')).toHaveText('Current focus');
+  await expect(page.locator('#focus .research-statement')).toContainText('I focus on incorporating optimality');
   await expect(page.locator('.focus-list li')).toHaveText(['Stochastic optimal control', 'LLM alignment',
     'Schrödinger bridges', 'Generative modeling', 'Optimal transport', 'Nonlinear diffusion models']);
 
@@ -322,11 +329,17 @@ test('abstracts and citations stay readable without JavaScript', async ({ browse
   await context.close();
 });
 
-test('on a phone, links and paper actions are at least 44 px tall', async ({ page, isMobile }) => {
+test('on a phone, links and paper actions are at least 44 by 44 px', async ({ page, isMobile }) => {
   test.skip(!isMobile, 'Touch sizes apply to phones.');
   await page.goto('/');
-  const sizes = await page.locator('.hero-social a, .publication-actions .action, .footer-links a, .menu-toggle').evaluateAll(elements =>
-    elements.filter(element => element.offsetParent).map(element => ({ text: element.textContent.trim(), height: element.getBoundingClientRect().height })));
+  const sizes = await page.locator('.hero-links a, .publication-actions .action, .footer-links a, .menu-toggle').evaluateAll(elements =>
+    elements.filter(element => element.offsetParent).map(element => {
+      const { width, height } = element.getBoundingClientRect();
+      return { text: element.getAttribute('aria-label') || element.textContent.trim(), width, height };
+    }));
   expect(sizes.length).toBeGreaterThan(20);
-  for (const { text, height } of sizes) expect(height, text).toBeGreaterThanOrEqual(44);
+  for (const { text, height, width } of sizes) {
+    expect(height, text).toBeGreaterThanOrEqual(44);
+    expect(width, text).toBeGreaterThanOrEqual(44);
+  }
 });

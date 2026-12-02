@@ -143,19 +143,36 @@ strong { font-weight: 600; }
 h1 { font-family: var(--serif); font-size: 2.75rem; line-height: 1.1; letter-spacing: -0.02em; }
 .hero-meta { margin-top: 0.4rem; color: var(--muted-foreground); }
 .biography { max-width: 36rem; margin-top: 1.25rem; }
-.hero .research-statement { margin-top: 0.75rem; }
 .hero-support { margin-top: 0.75rem; color: var(--muted-foreground); }
-.hero-social { display: flex; flex-wrap: wrap; gap: 0 1.5rem; margin-top: 1.25rem; }
+/* Two actions, then the profiles as icons: the split real profile pages use. */
+.hero-links { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.25rem; margin-top: 1.5rem; }
+.hero-actions { display: flex; gap: 0.5rem; }
 .hero-cv { display: contents; }
-.hero-social a {
+.button {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   min-height: 2.75rem;
+  padding: 0 1.1rem;
+  border: 1px solid var(--border-strong);
+  border-radius: 6px;
   color: var(--foreground);
-  font-weight: 500;
-  text-decoration: underline;
-  text-decoration-color: var(--border-strong);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  text-decoration: none;
 }
+.button-primary { border-color: var(--foreground); color: var(--background); background: var(--foreground); }
+.hero-social { display: flex; gap: 0.25rem; }
+.icon-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 6px;
+  color: var(--muted-foreground);
+}
+.icon-link svg { fill: currentColor; }
 
 /* Sections */
 .section { padding-block: 2.75rem; }
@@ -288,9 +305,8 @@ h1 { font-family: var(--serif); font-size: 2.75rem; line-height: 1.1; letter-spa
 .direction { display: block; padding-block: 0.9rem; text-decoration: none; }
 .direction h3 { font-family: var(--sans); font-size: 1.0625rem; font-weight: 600; line-height: 1.4; text-underline-offset: 0.2em; }
 .direction-paper { display: block; margin-top: 0.2rem; color: var(--muted-foreground); font-size: 0.9375rem; line-height: 1.5; }
-.focus-block { margin-top: 2rem; }
-.focus-label { margin-bottom: 0.6rem; font-weight: 600; }
-.focus-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.4rem 1.5rem; padding: 0; color: var(--muted-foreground); list-style: none; }
+.focus-section .research-statement { max-width: 37rem; font-size: 1.0625rem; line-height: 1.65; }
+.focus-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.4rem 1.5rem; max-width: 44rem; margin-top: 1.5rem; padding: 1.1rem 0 0; border-top: 1px solid var(--border); color: var(--muted-foreground); list-style: none; }
 
 /* Service, talks and teaching */
 .professional-section { padding-bottom: 4rem; }
@@ -333,19 +349,21 @@ h1 { font-family: var(--serif); font-size: 2.75rem; line-height: 1.1; letter-spa
 .footer-links a { display: inline-flex; align-items: center; min-height: 2.25rem; color: var(--muted-foreground); font-size: 0.875rem; text-decoration: none; }
 .footer-updated { color: var(--subtle-foreground); font-size: 0.875rem; }
 
-.action, .copy-button, .menu-toggle, .oral-badge { touch-action: manipulation; }
-.action:active, .copy-button:active, .menu-toggle:active, .oral-badge:active { scale: 0.97; }
+.button, .icon-link, .action, .copy-button, .menu-toggle, .oral-badge { touch-action: manipulation; }
+.button:active, .icon-link:active, .action:active, .copy-button:active, .menu-toggle:active, .oral-badge:active { scale: 0.97; }
 
 @media (hover: hover) and (pointer: fine) {
   :is(.biography, .research-copy, .section-intro, .news-list, .bullet-list, .teaching-card, .footer-contact, .prose) a:hover { color: var(--link-hover); text-decoration-color: currentColor; }
-  .nav-list a:hover, .footer-links a:hover, .action:hover, .copy-button:hover { color: var(--foreground); }
-  .hero-social a:hover, .action:hover, .publication h3 a:hover { text-decoration-color: currentColor; }
+  .nav-list a:hover, .footer-links a:hover, .action:hover, .copy-button:hover, .icon-link:hover { color: var(--foreground); }
+  .icon-link:hover, .button:not(.button-primary):hover { background: var(--card); }
+  .button-primary:hover { background: color-mix(in srgb, var(--foreground) 85%, var(--background)); }
+  .action:hover, .publication h3 a:hover { text-decoration-color: currentColor; }
   .direction:hover h3 { text-decoration: underline; }
 }
 
 @media (prefers-reduced-motion: no-preference) {
   a, .nav-list a { transition: color var(--hover) ease, text-decoration-color var(--hover) ease; }
-  .action, .copy-button, .menu-toggle, .oral-badge { transition: scale var(--press) var(--ease-out), color var(--hover) ease, text-decoration-color var(--hover) ease; }
+  .button, .icon-link, .action, .copy-button, .menu-toggle, .oral-badge { transition: scale var(--press) var(--ease-out), color var(--hover) ease, background-color var(--hover) ease, text-decoration-color var(--hover) ease; }
   .copy-icons svg { transition: opacity var(--reveal) var(--ease-out), scale var(--reveal) var(--ease-out), filter var(--reveal) var(--ease-out); }
   .publication-panel { transition: opacity var(--reveal) var(--ease-out), translate var(--reveal) var(--ease-out); }
   @starting-style {
@@ -354,7 +372,7 @@ h1 { font-family: var(--serif); font-size: 2.75rem; line-height: 1.1; letter-spa
 }
 
 @media (pointer: coarse) {
-  .footer-links a { min-height: 2.75rem; }
+  .footer-links a { justify-content: center; min-width: 2.75rem; min-height: 2.75rem; }
 }
 
 @media (max-width: 48rem) {
@@ -395,10 +413,11 @@ h1 { font-family: var(--serif); font-size: 2.75rem; line-height: 1.1; letter-spa
   h1 { grid-column: 1; grid-row: 1; align-self: end; font-size: min(1.875rem, 7.4vw); }
   .hero-meta { grid-column: 1; grid-row: 2; align-self: start; font-size: 0.9375rem; }
   .hero-media { grid-column: 2; grid-row: 1 / span 2; }
-  .biography, .hero-social { grid-column: 1 / -1; }
+  .biography, .hero-links { grid-column: 1 / -1; }
   /* Links and paper actions become full-size touch targets on a phone. */
-  .hero-social { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.5rem; margin-top: 1.5rem; }
-  .hero-social a,
+  .hero-links { flex-direction: column; align-items: stretch; gap: 0.5rem; }
+  .hero-actions { display: grid; grid-template-columns: 1fr 1fr; }
+  .hero-social { margin-left: -0.6rem; }
   .publication-actions .action,
   .copy-button {
     justify-content: center;
@@ -416,9 +435,10 @@ h1 { font-family: var(--serif); font-size: 2.75rem; line-height: 1.1; letter-spa
   .action[aria-expanded="true"] { border-color: var(--foreground); background: var(--card); }
   .copy-button { font-size: 0.875rem; }
   .publication-authors, .news-list li > div { font-size: 1rem; }
-  .research-copy, .direction h3 { font-size: 1.0625rem; }
+  .research-copy, .direction h3, .focus-section .research-statement { font-size: 1.0625rem; }
   .direction-paper { font-size: 1rem; }
   .focus-list { grid-template-columns: repeat(2, minmax(0, 1fr)); font-size: 1rem; }
+  .icon-link svg { width: 20px; height: 20px; }
   .publication { grid-template-columns: 5.5rem minmax(0, 1fr); grid-template-areas: none; gap: 0.2rem 1rem; }
   .publication-figure { grid-column: 1; grid-row: 1 / span 2; }
   .publication-figure img { aspect-ratio: 1; }
@@ -433,7 +453,6 @@ h1 { font-family: var(--serif); font-size: 2.75rem; line-height: 1.1; letter-spa
 }
 
 @media (max-width: 30rem) {
-  .hero-social { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .focus-list { grid-template-columns: minmax(0, 1fr); }
 }
 

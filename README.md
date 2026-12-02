@@ -26,20 +26,24 @@ its `ScholarlyArticle` in the JSON-LD, its section in `index.md`, and its line i
 
 ## Design
 
-A plain academic page, built for a reader from a research lab who has a minute. The introduction
-has the name, the role, the bio and research statement, one line of links, and the portrait on the
-right. Most visitors arrive on a phone: there the links and paper actions become 44 px buttons, and
-the focus topics a one-column list. Selected
-Publications follows straight after, each paper with a figure, its venue in bold, title, authors
-and text actions. Then News, Selected Research, and service, talks and teaching.
+A plain academic page, built for a reader from a research lab who has a minute.
+
+- The introduction has the name, role and bio, two actions (View my CV, Email), the profiles as
+  icons (Google Scholar, GitHub, LinkedIn, X) and the portrait on the right.
+- Current focus follows: the research statement and the six topics.
+- Selected Publications comes next, each paper with a figure, its venue in bold, title, authors
+  and actions. Then News, Selected Research, and service, talks and teaching.
+- Most visitors arrive on a phone, so every link and paper action there is at least 44 by 44 px;
+  a test checks it.
 
 One column, about 58 rem wide, on a warm charcoal canvas (`#100f0e`) with softened white text.
-Newsreader sets the name, titles and headings; Public Sans the text. Color is kept for links and
-the Oral badge. The focus ring and motion follow the Carbon dark preset of
-[dtheo/ui](https://ui.dtheo.dev). Publication rows draw on
+Newsreader sets the name, titles and headings, and Public Sans the text. Color is kept for links.
+The focus ring and motion follow the Carbon dark preset of [dtheo/ui](https://ui.dtheo.dev).
+References on Mobbin: [Harvest](https://mobbin.com/sites/sections/64abfaf4-7537-4437-a49b-3c7d3268602a)
+for one action beside icon links,
 [Waabi](https://mobbin.com/sites/sections/9aaa2fb5-80ec-483f-98b3-e3dcf5217ffb) and
-[Anthropic](https://mobbin.com/sites/sections/d5bb06da-6fc9-42c0-a989-28c0b7321375) on Mobbin, and on
-researcher sites such as [Jon Barron's](https://jonbarron.info/).
+[Anthropic](https://mobbin.com/sites/sections/d5bb06da-6fc9-42c0-a989-28c0b7321375) for the
+publication rows; and researcher sites such as [Jon Barron's](https://jonbarron.info/).
 
 ## For agents and search
 

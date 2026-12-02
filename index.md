@@ -4,8 +4,6 @@ PhD Student in Machine Learning · Georgia Tech · ACDS Lab
 
 I am a Machine Learning PhD student in the [Autonomous Control and Decision Systems (ACDS) Lab](https://sites.gatech.edu/acds/) at Georgia Tech, advised by [Prof. Evangelos Theodorou](https://ae.gatech.edu/directory/person/evangelos-theodorou).
 
-I focus on incorporating optimality and domain-specific structures into diffusion models, aiming to deepen theoretical insights and create scalable algorithms. My research lies at the intersection of dynamic optimal transport and stochastic optimal control, contributing mainly in the field of Schrödinger Bridge for applications in generative modeling, unpaired image translation, crowd navigation, and opinion depolarization.
-
 In summer 2026, I was a Machine Learning Research Associate at Morgan Stanley ML Research in New York, mentored by [Wei Deng](https://scholar.google.com/citations?user=IYiyxssAAAAJ&hl=en).
 
 - [CV (PDF)](https://panostheo98.github.io/Panagiotis_Theodoropoulos_CV.pdf)
@@ -14,6 +12,17 @@ In summer 2026, I was a Machine Learning Research Associate at Morgan Stanley ML
 - [LinkedIn](https://www.linkedin.com/in/panagiotis-theodoropoulos-93088a169/)
 - [X](https://x.com/panostheo_)
 - Email: [ptheodor3@gatech.edu](mailto:ptheodor3@gatech.edu)
+
+## Current focus
+
+I focus on incorporating optimality and domain-specific structures into diffusion models, aiming to deepen theoretical insights and create scalable algorithms. My research lies at the intersection of dynamic optimal transport and stochastic optimal control, contributing mainly in the field of Schrödinger Bridge for applications in generative modeling, unpaired image translation, crowd navigation, and opinion depolarization.
+
+- Stochastic optimal control
+- LLM alignment
+- Schrödinger bridges
+- Generative modeling
+- Optimal transport
+- Nonlinear diffusion models
 
 ## Selected Publications
 
@@ -109,8 +118,6 @@ My research spans four main areas that contribute to a principled understanding 
 2. Diffusion Models for Generative Modeling: ICLR 2025 Oral, Feedback Schrödinger Bridge Matching
 3. Multi-Marginal Diffusion Models for Time-Series Imputation and Biological Sequencing: NeurIPS 2025, Momentum Multi-Marginal Schrödinger Bridge Matching
 4. Stochastic Optimal Control on General Graph Topologies: ICML 2026, Generalized Schrödinger Bridge on Graphs
-
-Current focus: stochastic optimal control, LLM alignment, Schrödinger bridges, generative modeling, optimal transport, nonlinear diffusion models.
 
 ## Service
 
