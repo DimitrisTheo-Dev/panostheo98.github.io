@@ -232,14 +232,12 @@ test('all original section destinations exist and the CV remains downloadable', 
   expect((await response.body()).subarray(0, 4).toString()).toBe('%PDF');
 });
 
-test('focus topics read as one list after their label', async ({ page }) => {
+test('focus topics are a labeled list', async ({ page }) => {
   await page.goto('/');
   await expect(page.locator('.focus-label')).toHaveText('Current focus');
   await expect(page.locator('.focus-list li')).toHaveText(['Stochastic optimal control', 'LLM alignment',
     'Schrödinger bridges', 'Generative modeling', 'Optimal transport', 'Nonlinear diffusion models']);
-  // The commas are drawn by CSS between items, so assistive tech hears a plain list.
-  const comma = await page.locator('.focus-list li').first().evaluate(li => getComputedStyle(li, '::after').content);
-  expect(comma).toBe('","');
+
 });
 
 test('oral explanation supports hover, keyboard, touch and dismissal', async ({ page, isMobile, browserName }) => {
@@ -322,4 +320,13 @@ test('abstracts and citations stay readable without JavaScript', async ({ browse
   for (const panel of await page.locator('.publication-panel').all()) await expect(panel).toBeVisible();
   await expect(page.locator('.publication-toggle, .copy-button').first()).toBeHidden();
   await context.close();
+});
+
+test('on a phone, links and paper actions are at least 44 px tall', async ({ page, isMobile }) => {
+  test.skip(!isMobile, 'Touch sizes apply to phones.');
+  await page.goto('/');
+  const sizes = await page.locator('.hero-social a, .publication-actions .action, .footer-links a, .menu-toggle').evaluateAll(elements =>
+    elements.filter(element => element.offsetParent).map(element => ({ text: element.textContent.trim(), height: element.getBoundingClientRect().height })));
+  expect(sizes.length).toBeGreaterThan(20);
+  for (const { text, height } of sizes) expect(height, text).toBeGreaterThanOrEqual(44);
 });

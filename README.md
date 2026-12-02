@@ -27,11 +27,13 @@ its `ScholarlyArticle` in the JSON-LD, its section in `index.md`, and its line i
 ## Design
 
 A plain academic page, built for a reader from a research lab who has a minute. The introduction
-has a small portrait, the name, the role, a two-sentence bio and one line of links. Selected
+has the name, the role, the bio and research statement, one line of links, and the portrait on the
+right. Most visitors arrive on a phone: there the links and paper actions become 44 px buttons, and
+the focus topics a one-column list. Selected
 Publications follows straight after, each paper with a figure, its venue in bold, title, authors
 and text actions. Then News, Selected Research, and service, talks and teaching.
 
-One column, about 54 rem wide, on a warm charcoal canvas (`#100f0e`) with softened white text.
+One column, about 58 rem wide, on a warm charcoal canvas (`#100f0e`) with softened white text.
 Newsreader sets the name, titles and headings; Public Sans the text. Color is kept for links and
 the Oral badge. The focus ring and motion follow the Carbon dark preset of
 [dtheo/ui](https://ui.dtheo.dev). Publication rows draw on

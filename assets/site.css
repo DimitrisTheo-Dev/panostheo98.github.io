@@ -37,7 +37,7 @@
   --hover: 150ms;
   --reveal: 180ms;
   --gutter: clamp(1.25rem, 5vw, 3rem);
-  --site-width: 54rem;
+  --site-width: 58rem;
 }
 
 * { box-sizing: border-box; }
@@ -128,28 +128,29 @@ strong { font-weight: 600; }
 .menu-toggle { display: none; }
 
 /* Introduction */
-.hero { padding-block: 3.5rem 1.25rem; }
-.hero-grid { display: grid; grid-template-columns: 8.5rem minmax(0, 1fr); align-items: start; gap: 2.25rem; }
+.hero { padding-block: 3.5rem 1.5rem; }
+.hero-grid { display: grid; grid-template-columns: minmax(0, 1fr) 15rem; align-items: start; gap: 3.5rem; }
 .profile-frame {
   position: relative;
   width: 100%;
   aspect-ratio: 4 / 5;
   overflow: hidden;
-  border-radius: 6px;
+  border-radius: 8px;
   background: #cddbe5;
 }
 /* The crop Panagiotis chose for the original photo: his face, centered. */
 .profile-picture { position: absolute; top: -88%; left: -80%; width: 180%; max-width: none; height: auto; }
-h1 { font-family: var(--serif); font-size: 2.5rem; line-height: 1.1; letter-spacing: -0.02em; }
+h1 { font-family: var(--serif); font-size: 2.75rem; line-height: 1.1; letter-spacing: -0.02em; }
 .hero-meta { margin-top: 0.4rem; color: var(--muted-foreground); }
 .biography { max-width: 36rem; margin-top: 1.25rem; }
 .hero .research-statement { margin-top: 0.75rem; }
 .hero-support { margin-top: 0.75rem; color: var(--muted-foreground); }
-.hero-social { display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; margin-top: 1.25rem; }
+.hero-social { display: flex; flex-wrap: wrap; gap: 0 1.5rem; margin-top: 1.25rem; }
+.hero-cv { display: contents; }
 .hero-social a {
   display: inline-flex;
   align-items: center;
-  min-height: 2.25rem;
+  min-height: 2.75rem;
   color: var(--foreground);
   font-weight: 500;
   text-decoration: underline;
@@ -188,6 +189,7 @@ h1 { font-family: var(--serif); font-size: 2.5rem; line-height: 1.1; letter-spac
 .publication-authors { margin-top: 0.3rem; color: var(--muted-foreground); font-size: 0.9375rem; line-height: 1.6; }
 .publication-authors strong { color: var(--foreground); font-weight: 500; }
 .oral-badge {
+  position: relative;
   min-height: 1.4rem;
   margin-left: 0.5rem;
   padding: 0 0.4rem;
@@ -201,6 +203,7 @@ h1 { font-family: var(--serif); font-size: 2.5rem; line-height: 1.1; letter-spac
   vertical-align: 0.1em;
   cursor: help;
 }
+.oral-badge::before { position: absolute; inset: -0.7rem -0.5rem; content: ""; }
 .oral-tooltip {
   position: fixed;
   z-index: 20;
@@ -279,15 +282,15 @@ h1 { font-family: var(--serif); font-size: 2.5rem; line-height: 1.1; letter-spac
 
 /* Research */
 .research-statement { max-width: 37rem; }
-.research-copy { max-width: 37rem; margin-top: 0.9rem; color: var(--muted-foreground); }
-.research-list { display: grid; gap: 0.15rem; margin-top: 1.25rem; padding: 0; list-style: none; }
-.direction { display: block; padding-block: 0.5rem; text-decoration: none; }
-.direction h3 { display: inline; font-family: var(--sans); font-size: 1rem; font-weight: 600; text-decoration: underline; text-decoration-color: var(--border-strong); text-underline-offset: 0.2em; }
-.direction-paper { display: block; color: var(--muted-foreground); font-size: 0.9375rem; }
-.focus-block { display: flex; flex-wrap: wrap; gap: 0.1rem 0.3rem; margin-top: 1.25rem; color: var(--muted-foreground); font-size: 0.9375rem; }
-.focus-label { margin-right: 0.35rem; color: var(--foreground); font-weight: 600; }
-.focus-list { display: contents; list-style: none; }
-.focus-list li:not(:last-child)::after { content: ","; }
+.research-copy { max-width: 37rem; }
+.research-list { margin-top: 1.5rem; padding: 0; border-top: 1px solid var(--border); list-style: none; }
+.research-list li { border-bottom: 1px solid var(--border); }
+.direction { display: block; padding-block: 0.9rem; text-decoration: none; }
+.direction h3 { font-family: var(--sans); font-size: 1.0625rem; font-weight: 600; line-height: 1.4; text-underline-offset: 0.2em; }
+.direction-paper { display: block; margin-top: 0.2rem; color: var(--muted-foreground); font-size: 0.9375rem; line-height: 1.5; }
+.focus-block { margin-top: 2rem; }
+.focus-label { margin-bottom: 0.6rem; font-weight: 600; }
+.focus-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.4rem 1.5rem; padding: 0; color: var(--muted-foreground); list-style: none; }
 
 /* Service, talks and teaching */
 .professional-section { padding-bottom: 4rem; }
@@ -336,7 +339,8 @@ h1 { font-family: var(--serif); font-size: 2.5rem; line-height: 1.1; letter-spac
 @media (hover: hover) and (pointer: fine) {
   :is(.biography, .research-copy, .section-intro, .news-list, .bullet-list, .teaching-card, .footer-contact, .prose) a:hover { color: var(--link-hover); text-decoration-color: currentColor; }
   .nav-list a:hover, .footer-links a:hover, .action:hover, .copy-button:hover { color: var(--foreground); }
-  .hero-social a:hover, .action:hover, .publication h3 a:hover, .direction:hover h3 { text-decoration-color: currentColor; }
+  .hero-social a:hover, .action:hover, .publication h3 a:hover { text-decoration-color: currentColor; }
+  .direction:hover h3 { text-decoration: underline; }
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -350,9 +354,7 @@ h1 { font-family: var(--serif); font-size: 2.5rem; line-height: 1.1; letter-spac
 }
 
 @media (pointer: coarse) {
-  .action { min-height: 2.5rem; }
-  .copy-button { min-height: 2.25rem; }
-  .oral-badge { min-height: 1.75rem; }
+  .footer-links a { min-height: 2.75rem; }
 }
 
 @media (max-width: 48rem) {
@@ -387,13 +389,36 @@ h1 { font-family: var(--serif); font-size: 2.5rem; line-height: 1.1; letter-spac
   }
   .menu-toggle svg { fill: none; stroke: currentColor; stroke-width: 1.5; }
   .hero { padding-block: 2.25rem 1.5rem; }
-  /* The photo sits beside the name and role; the bio and links run full width below. */
-  .hero-grid { grid-template-columns: 5rem minmax(0, 1fr); gap: 0 1.1rem; }
+  /* The name and role sit beside the photo; the bio and links run full width below. */
+  .hero-grid { grid-template-columns: minmax(0, 1fr) 5.5rem; gap: 0 1.1rem; }
   .hero-copy { display: contents; }
-  .hero-media { grid-row: 1 / span 2; }
-  h1 { grid-column: 2; align-self: end; font-size: min(1.75rem, 7.2vw); }
-  .hero-meta { grid-column: 2; align-self: start; font-size: 0.9375rem; }
+  h1 { grid-column: 1; grid-row: 1; align-self: end; font-size: min(1.875rem, 7.4vw); }
+  .hero-meta { grid-column: 1; grid-row: 2; align-self: start; font-size: 0.9375rem; }
+  .hero-media { grid-column: 2; grid-row: 1 / span 2; }
   .biography, .hero-social { grid-column: 1 / -1; }
+  /* Links and paper actions become full-size touch targets on a phone. */
+  .hero-social { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.5rem; margin-top: 1.5rem; }
+  .hero-social a,
+  .publication-actions .action,
+  .copy-button {
+    justify-content: center;
+    min-height: 2.75rem;
+    padding: 0 0.75rem;
+    border: 1px solid var(--border-strong);
+    border-radius: 6px;
+    color: var(--foreground);
+    text-align: center;
+    text-decoration: none;
+  }
+  /* Each row of actions fills the width, so no button is left alone on a line. */
+  .publication-actions { gap: 0.5rem; margin-top: 0.85rem; }
+  .publication-actions .action { flex: 1 1 5.75rem; font-size: 0.9375rem; }
+  .action[aria-expanded="true"] { border-color: var(--foreground); background: var(--card); }
+  .copy-button { font-size: 0.875rem; }
+  .publication-authors, .news-list li > div { font-size: 1rem; }
+  .research-copy, .direction h3 { font-size: 1.0625rem; }
+  .direction-paper { font-size: 1rem; }
+  .focus-list { grid-template-columns: repeat(2, minmax(0, 1fr)); font-size: 1rem; }
   .publication { grid-template-columns: 5.5rem minmax(0, 1fr); grid-template-areas: none; gap: 0.2rem 1rem; }
   .publication-figure { grid-column: 1; grid-row: 1 / span 2; }
   .publication-figure img { aspect-ratio: 1; }
@@ -405,6 +430,11 @@ h1 { font-family: var(--serif); font-size: 2.5rem; line-height: 1.1; letter-spac
   /* On a phone the BibTeX keeps its alignment and scrolls sideways instead of wrapping. */
   .publication-bibtex pre { white-space: pre; overflow-wrap: normal; }
   .news-list li { grid-template-columns: minmax(0, 1fr); gap: 0; padding-block: 0.5rem; }
+}
+
+@media (max-width: 30rem) {
+  .hero-social { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .focus-list { grid-template-columns: minmax(0, 1fr); }
 }
 
 @media (max-width: 23rem) {
