@@ -331,15 +331,30 @@
   <main id="content" tabindex="-1">
     <section id="about" class="hero section" aria-labelledby="profile-title">
       <div class="container hero-grid">
-        <div class="hero-copy">
+        <div class="hero-heading">
           <h1 id="profile-title"><span>Panagiotis</span> <span>Theodoropoulos</span></h1>
           <p class="hero-meta">PhD Student in Machine Learning · Georgia&nbsp;Tech · ACDS&nbsp;Lab</p>
+        </div>
+
+        <div class="hero-media">
+          <div class="profile-frame">
+            <picture>
+              <source type="image/webp" srcset="assets/portrait-900.webp 900w, assets/portrait-1600.webp 1600w" sizes="(max-width: 48rem) 11rem, 30rem">
+              <img class="profile-picture" src="IMG_6206.jpeg" alt="Portrait of Panagiotis Theodoropoulos" width="3024" height="4032" loading="eager" fetchpriority="high" decoding="async">
+            </picture>
+          </div>
+        </div>
+
+        <div class="hero-body">
           <div class="biography">
             <p class="lead">
               I am a Machine Learning PhD student in the
               <a href="https://sites.gatech.edu/acds/" target="_blank" rel="noopener noreferrer">Autonomous Control and Decision Systems (ACDS) Lab</a>
               at Georgia Tech, advised by
               <a href="https://ae.gatech.edu/directory/person/evangelos-theodorou" target="_blank" rel="noopener noreferrer">Prof. Evangelos Theodorou</a>.
+            </p>
+            <p class="research-statement">
+              I focus on incorporating optimality and domain-specific structures into diffusion models, aiming to deepen theoretical insights and create scalable algorithms. My research lies at the intersection of dynamic optimal transport and stochastic optimal control, contributing mainly in the field of Schrödinger Bridge for applications in generative modeling, unpaired image translation, crowd navigation, and opinion depolarization.
             </p>
             <p class="hero-support">
               In summer 2026, I was a Machine Learning Research Associate at Morgan Stanley ML Research in New York, mentored by
@@ -360,13 +375,16 @@
           </div>
         </div>
 
-        <div class="hero-media">
-          <div class="profile-frame">
-            <picture>
-              <source type="image/webp" srcset="assets/portrait-900.webp 900w, assets/portrait-1600.webp 1600w" sizes="(max-width: 48rem) 11rem, 30rem">
-              <img class="profile-picture" src="IMG_6206.jpeg" alt="Portrait of Panagiotis Theodoropoulos" width="3024" height="4032" loading="eager" fetchpriority="high" decoding="async">
-            </picture>
-          </div>
+        <div class="focus-block">
+          <p class="focus-label">Current focus</p>
+          <ul role="list" class="focus-list" aria-label="Current research focus">
+            <li>Stochastic optimal control</li>
+            <li>LLM alignment</li>
+            <li>Schrödinger bridges</li>
+            <li>Generative modeling</li>
+            <li>Optimal transport</li>
+            <li>Nonlinear diffusion models</li>
+          </ul>
         </div>
       </div>
     </section>
@@ -566,9 +584,6 @@
             <h2 id="research-title" class="section-title">Selected Research</h2>
           </div>
           <div class="research-intro">
-            <p class="research-statement">
-              I focus on incorporating optimality and domain-specific structures into diffusion models, aiming to deepen theoretical insights and create scalable algorithms. My research lies at the intersection of dynamic optimal transport and stochastic optimal control, contributing mainly in the field of Schrödinger Bridge for applications in generative modeling, unpaired image translation, crowd navigation, and opinion depolarization.
-            </p>
             <p class="research-copy">
               My research spans four main areas that contribute to a principled understanding of deep learning systems and their optimization dynamics. You can find a list of my papers in the <a href="#publications">Selected Publications</a> section. Here are some of my main research directions:
             </p>
@@ -601,18 +616,6 @@
             </a>
           </li>
         </ol>
-
-        <div class="focus-block">
-          <p class="focus-label">Current focus</p>
-          <ul role="list" class="focus-list" aria-label="Current research focus">
-            <li>Stochastic optimal control</li>
-            <li>LLM alignment</li>
-            <li>Schrödinger bridges</li>
-            <li>Generative modeling</li>
-            <li>Optimal transport</li>
-            <li>Nonlinear diffusion models</li>
-          </ul>
-        </div>
 
       </div>
     </section>

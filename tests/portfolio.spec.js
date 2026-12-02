@@ -234,8 +234,9 @@ test('all original section destinations exist and the CV remains downloadable', 
 
 test('focus topics are a labeled list', async ({ page }) => {
   await page.goto('/');
-  await expect(page.locator('#research .focus-label')).toHaveText('Current focus');
-  await expect(page.locator('#research .research-statement')).toContainText('I focus on incorporating optimality');
+  // As on the original site, the research statement and the focus topics belong to the introduction.
+  await expect(page.locator('#about .focus-label')).toHaveText('Current focus');
+  await expect(page.locator('#about .research-statement')).toContainText('I focus on incorporating optimality');
   await expect(page.locator('.focus-list li')).toHaveText(['Stochastic optimal control', 'LLM alignment',
     'Schrödinger bridges', 'Generative modeling', 'Optimal transport', 'Nonlinear diffusion models']);
 
@@ -335,5 +336,21 @@ test('on a phone, links and paper actions are at least 44 by 44 px', async ({ pa
   for (const { text, height, width } of sizes) {
     expect(height, text).toBeGreaterThanOrEqual(44);
     expect(width, text).toBeGreaterThanOrEqual(44);
+  }
+});
+
+test('the name lines up with the photo at every width', async ({ page }) => {
+  for (const width of [320, 390, 768, 800, 1024, 1440]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto('/');
+    await page.evaluate(() => document.fonts.ready);
+    const gaps = await page.evaluate(() => {
+      const box = selector => document.querySelector(selector).getBoundingClientRect();
+      const heading = box('.hero-heading'), photo = box('.profile-frame'), name = box('.hero h1');
+      return { top: name.top - photo.top, center: heading.top + heading.height / 2 - (photo.top + photo.height / 2) };
+    });
+    // Side by side on a phone, the name block is centered on the photo; wider, their tops align.
+    if (width <= 768) expect(Math.abs(gaps.center), `${width}px center`).toBeLessThan(2);
+    else expect(Math.abs(gaps.top), `${width}px top`).toBeLessThan(2);
   }
 });

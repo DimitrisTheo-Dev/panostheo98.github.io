@@ -129,7 +129,16 @@ strong { font-weight: 600; }
 
 /* Introduction */
 .hero { padding-block: 3.5rem 1.5rem; }
-.hero-grid { display: grid; grid-template-columns: minmax(0, 1fr) 15rem; align-items: start; gap: 3.5rem; }
+.hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 15rem;
+  grid-template-areas: "heading media" "body media" "focus focus";
+  align-items: start;
+  gap: 0 3.5rem;
+}
+.hero-heading { grid-area: heading; }
+.hero-media { grid-area: media; }
+.hero-body { grid-area: body; }
 .profile-frame {
   position: relative;
   width: 100%;
@@ -141,8 +150,14 @@ strong { font-weight: 600; }
 /* The crop Panagiotis chose for the original photo: his face, centered. */
 .profile-picture { position: absolute; top: -88%; left: -80%; width: 180%; max-width: none; height: auto; }
 h1 { font-family: var(--serif); font-size: 2.75rem; line-height: 1.1; letter-spacing: -0.02em; }
+/* The tops of the name's capitals line up with the top of the photo. */
+.hero h1 { margin-top: -0.19em; }
+@supports (text-box: trim-start cap alphabetic) {
+  .hero h1 { margin-top: 0; text-box: trim-start cap alphabetic; }
+}
 .hero-meta { margin-top: 0.4rem; color: var(--muted-foreground); }
 .biography { max-width: 36rem; margin-top: 1.25rem; }
+.hero .research-statement { margin-top: 0.75rem; }
 .hero-support { margin-top: 0.75rem; color: var(--muted-foreground); }
 /* Two actions, then the profiles as icons: the split real profile pages use. */
 .hero-links { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.25rem; margin-top: 1.5rem; }
@@ -298,16 +313,23 @@ h1 { font-family: var(--serif); font-size: 2.75rem; line-height: 1.1; letter-spa
 .news-list time { color: var(--subtle-foreground); font-size: 0.9375rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
 
 /* Research */
-.research-statement { max-width: 37rem; }
 .research-copy { max-width: 37rem; }
 .research-list { margin-top: 1.5rem; padding: 0; border-top: 1px solid var(--border); list-style: none; }
 .research-list li { border-bottom: 1px solid var(--border); }
 .direction { display: block; padding-block: 0.9rem; text-decoration: none; }
 .direction h3 { font-family: var(--sans); font-size: 1.0625rem; font-weight: 600; line-height: 1.4; text-underline-offset: 0.2em; }
 .direction-paper { display: block; margin-top: 0.2rem; color: var(--muted-foreground); font-size: 0.9375rem; line-height: 1.5; }
-.research-statement { max-width: 37rem; margin-bottom: 0.9rem; font-size: 1.0625rem; }
-.focus-block { margin-top: 2rem; }
-.focus-label { margin-bottom: 0.6rem; font-weight: 600; }
+/* Current focus closes the introduction, as on the original site. */
+.focus-block {
+  display: grid;
+  grid-area: focus;
+  grid-template-columns: 9rem minmax(0, 1fr);
+  gap: 0.75rem 1.5rem;
+  margin-top: 2.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--border);
+}
+.focus-label { font-weight: 600; }
 .focus-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.4rem 1.5rem; padding: 0; color: var(--muted-foreground); list-style: none; }
 
 /* Service, talks and teaching */
@@ -409,17 +431,22 @@ h1 { font-family: var(--serif); font-size: 2.75rem; line-height: 1.1; letter-spa
   }
   .menu-toggle svg { fill: none; stroke: currentColor; stroke-width: 1.5; }
   .hero { padding-block: 2.25rem 1.5rem; }
-  /* The name and role sit beside the photo; the bio and links run full width below. */
-  .hero-grid { grid-template-columns: minmax(0, 1fr) 5.5rem; gap: 0 1.1rem; }
-  .hero-copy { display: contents; }
-  h1 { grid-column: 1; grid-row: 1; align-self: end; font-size: min(1.875rem, 7.4vw); }
-  .hero-meta { grid-column: 1; grid-row: 2; align-self: start; font-size: 0.9375rem; }
-  .hero-media { grid-column: 2; grid-row: 1 / span 2; }
-  .biography, .hero-links { grid-column: 1 / -1; }
+  /* The name and role sit beside the photo, centered on it at any width; the bio, links and
+     focus run full width below. */
+  .hero-grid { grid-template-columns: minmax(0, 1fr) 5.5rem; grid-template-areas: "heading media" "links links" "bio bio" "focus focus"; gap: 0 1.1rem; }
+  .hero-heading, .hero-media { align-self: center; }
+  .hero h1 { margin-top: 0; text-box: none; font-size: min(1.875rem, 7.4vw); }
+  .hero-meta { font-size: 0.9375rem; }
+  /* On a phone the actions come straight after the name and photo, so they stay above the fold;
+     the bio follows them. */
+  .hero-body { display: contents; }
+  .hero-links { grid-area: links; margin-top: 1.5rem; }
+  .hero-body .biography { grid-area: bio; margin-top: 2rem; }
   /* Links and paper actions become full-size touch targets on a phone. */
-  .hero-links { flex-direction: column; align-items: stretch; gap: 0.9rem; }
+  .hero-links { flex-direction: column; align-items: stretch; gap: 1.5rem; }
   .hero-actions { display: grid; grid-template-columns: 1fr 1fr; }
-  .hero-social { gap: 1.25rem; margin-left: -0.6rem; }
+  .hero-social { justify-content: center; gap: 1.5rem; }
+  .focus-block { grid-template-columns: minmax(0, 1fr); margin-top: 2rem; }
   .publication-actions .action,
   .copy-button {
     justify-content: center;

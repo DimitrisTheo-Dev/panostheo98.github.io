@@ -28,11 +28,13 @@ its `ScholarlyArticle` in the JSON-LD, its section in `index.md`, and its line i
 
 A plain academic page, built for a reader from a research lab who has a minute.
 
-- The introduction has the name, role and bio, two actions (View my CV, Email), the profiles as
-  icons (Google Scholar, GitHub, LinkedIn, X) and the portrait on the right.
+- The introduction follows the original site: name and role, the bio and research statement, two
+  actions (View my CV, Email), the profiles as icons (Google Scholar, GitHub, LinkedIn, X), the
+  portrait on the right and the current focus topics along the bottom. The tops of the name's
+  capitals line up with the photo; on a phone the name sits centered beside a smaller photo and
+  the actions come right after it, above the fold. A test checks the alignment at six widths.
 - Selected Publications comes next, each paper with a figure, its venue in bold, title, authors
-  and actions. Then News; Selected Research, which opens with the research statement and ends
-  with the current focus topics; and service, talks and teaching.
+  and actions. Then News, Selected Research, and service, talks and teaching.
 - Most visitors arrive on a phone, so every link and paper action there is at least 44 by 44 px;
   a test checks it.
 
