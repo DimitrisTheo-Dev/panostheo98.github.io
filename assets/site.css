@@ -305,8 +305,10 @@ h1 { font-family: var(--serif); font-size: 2.75rem; line-height: 1.1; letter-spa
 .direction { display: block; padding-block: 0.9rem; text-decoration: none; }
 .direction h3 { font-family: var(--sans); font-size: 1.0625rem; font-weight: 600; line-height: 1.4; text-underline-offset: 0.2em; }
 .direction-paper { display: block; margin-top: 0.2rem; color: var(--muted-foreground); font-size: 0.9375rem; line-height: 1.5; }
-.focus-section .research-statement { max-width: 37rem; font-size: 1.0625rem; line-height: 1.65; }
-.focus-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.4rem 1.5rem; max-width: 44rem; margin-top: 1.5rem; padding: 1.1rem 0 0; border-top: 1px solid var(--border); color: var(--muted-foreground); list-style: none; }
+.research-statement { max-width: 37rem; margin-bottom: 0.9rem; font-size: 1.0625rem; }
+.focus-block { margin-top: 2rem; }
+.focus-label { margin-bottom: 0.6rem; font-weight: 600; }
+.focus-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.4rem 1.5rem; padding: 0; color: var(--muted-foreground); list-style: none; }
 
 /* Service, talks and teaching */
 .professional-section { padding-bottom: 4rem; }
@@ -415,9 +417,9 @@ h1 { font-family: var(--serif); font-size: 2.75rem; line-height: 1.1; letter-spa
   .hero-media { grid-column: 2; grid-row: 1 / span 2; }
   .biography, .hero-links { grid-column: 1 / -1; }
   /* Links and paper actions become full-size touch targets on a phone. */
-  .hero-links { flex-direction: column; align-items: stretch; gap: 0.5rem; }
+  .hero-links { flex-direction: column; align-items: stretch; gap: 0.9rem; }
   .hero-actions { display: grid; grid-template-columns: 1fr 1fr; }
-  .hero-social { margin-left: -0.6rem; }
+  .hero-social { gap: 1.25rem; margin-left: -0.6rem; }
   .publication-actions .action,
   .copy-button {
     justify-content: center;
@@ -435,7 +437,7 @@ h1 { font-family: var(--serif); font-size: 2.75rem; line-height: 1.1; letter-spa
   .action[aria-expanded="true"] { border-color: var(--foreground); background: var(--card); }
   .copy-button { font-size: 0.875rem; }
   .publication-authors, .news-list li > div { font-size: 1rem; }
-  .research-copy, .direction h3, .focus-section .research-statement { font-size: 1.0625rem; }
+  .research-copy, .direction h3 { font-size: 1.0625rem; }
   .direction-paper { font-size: 1rem; }
   .focus-list { grid-template-columns: repeat(2, minmax(0, 1fr)); font-size: 1rem; }
   .icon-link svg { width: 20px; height: 20px; }

@@ -30,9 +30,9 @@ A plain academic page, built for a reader from a research lab who has a minute.
 
 - The introduction has the name, role and bio, two actions (View my CV, Email), the profiles as
   icons (Google Scholar, GitHub, LinkedIn, X) and the portrait on the right.
-- Current focus follows: the research statement and the six topics.
 - Selected Publications comes next, each paper with a figure, its venue in bold, title, authors
-  and actions. Then News, Selected Research, and service, talks and teaching.
+  and actions. Then News; Selected Research, which opens with the research statement and ends
+  with the current focus topics; and service, talks and teaching.
 - Most visitors arrive on a phone, so every link and paper action there is at least 44 by 44 px;
   a test checks it.
 

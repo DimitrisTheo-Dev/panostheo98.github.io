@@ -232,16 +232,10 @@ test('all original section destinations exist and the CV remains downloadable', 
   expect((await response.body()).subarray(0, 4).toString()).toBe('%PDF');
 });
 
-test('the current focus section follows the introduction', async ({ page }) => {
-  await page.goto('/');
-  const order = await page.locator('main > section').evaluateAll(sections => sections.map(section => section.id));
-  expect(order.slice(0, 3)).toEqual(['about', 'focus', 'publications']);
-});
-
 test('focus topics are a labeled list', async ({ page }) => {
   await page.goto('/');
-  await expect(page.locator('#focus h2')).toHaveText('Current focus');
-  await expect(page.locator('#focus .research-statement')).toContainText('I focus on incorporating optimality');
+  await expect(page.locator('#research .focus-label')).toHaveText('Current focus');
+  await expect(page.locator('#research .research-statement')).toContainText('I focus on incorporating optimality');
   await expect(page.locator('.focus-list li')).toHaveText(['Stochastic optimal control', 'LLM alignment',
     'Schrödinger bridges', 'Generative modeling', 'Optimal transport', 'Nonlinear diffusion models']);
 
