@@ -672,7 +672,7 @@ h1 span { display: block; }
 }
 
 @media print {
-  :root { color-scheme: light; --background: #fff; --card: #fff; --foreground: #000; --muted-foreground: #333; --subtle-foreground: #555; --border: #bbb; }
+  :root { color-scheme: light; --background: #fff; --card: #fff; --foreground: #000; --muted-foreground: #333; --subtle-foreground: #555; --border: #bbb; --link: #000; --link-hover: #000; }
   body { font-size: 10pt; }
   .site-header, .skip-link, .bridge, .bridge-caption, .publication-actions, .hero::before, .hero::after { display: none; }
   .js .publication-panel:not(.is-open) { display: none; }
